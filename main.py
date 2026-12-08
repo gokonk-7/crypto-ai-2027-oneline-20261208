@@ -13,14 +13,28 @@ PREDICTION = (
 )
 
 
-def main() -> None:
-    line = PREDICTION.strip()
+MAX_CHARS = 200
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def validate(line: str) -> str:
     assert "\n" not in line, "prediction must be a single line"
     assert line, "prediction must not be empty"
-    assert 1 <= len(line) <= 200, f"prediction must be 1-200 chars, got {len(line)}"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+    assert 1 <= len(line) <= MAX_CHARS, (
+        f"prediction must be 1-{MAX_CHARS} chars, got {len(line)}"
+    )
+    return line
+
+
+def write_entry(line: str) -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(line + "\n")
+
+
+def main() -> None:
+    line = validate(PREDICTION.strip())
+    write_entry(line)
     print(line)
 
 
